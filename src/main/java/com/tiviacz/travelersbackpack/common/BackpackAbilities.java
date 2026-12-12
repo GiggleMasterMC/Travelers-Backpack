@@ -701,7 +701,13 @@ public class BackpackAbilities {
     }
 
     public static boolean isOnList(List<Item> list, ItemStack stackToCheck) {
-        return list.stream().anyMatch(s -> s == stackToCheck.getItem());
+        if(list.isEmpty()) return false;
+
+        Item item = stackToCheck.getItem();
+        for(Item candidate : list) {
+            if(candidate == item) return true;
+        }
+        return false;
     }
 
     public static boolean hasCooldown(ItemStack stack) {
